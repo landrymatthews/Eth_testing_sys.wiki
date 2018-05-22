@@ -25,7 +25,7 @@ Guide to deploying and interacting with smart contract using `geth`
 5. run `geth --datadir . --networkid 58342 --rpc --bootnodes enode://51924e9f3d2c4688ccd73a5ee734ad09ea379eb003885489b7be9f8e623dde5d9a57b3013205b03c4a95641307703b393538b0bf8c9ede3603583ab5a672f90f@130.39.223.42:30301`
 6. let this terminal continue to run, open new terminal and `cd` into truffle directory again
 7. run `geth --rpc attach geth.ipc` to create an interactive geth console
-8. in this console run `miner.start(1)` to start collecting ether to your `eth.coinbase` account and then `var abi=` and paste the contract's abi into the window
+8. in this console run `miner.start(1)` to start collecting ether to your `eth.coinbase` account and then `var abi=` and paste the contract's abi into the window. then run `personal.unlockAccount(eth.coinbase, 'password', 20000)
 9. open a third terminal, `cd` into the truffle directory and run `truffle migrate` and look for the output below
 ```
 $ truffle migrate 
