@@ -57,5 +57,31 @@ EXAMPLE INTERACTION
 1. run `instance.startProviding(100,100,100, {to:'0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93', from:eth.coinbase, gas:30000000000})`
 2. check that the provider was accepted by running `instance.numProviders()` and check that it returns `1`
 3. run `instance.requestTask(100,100,100, {to:'0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93', from:eth.coinbase, value: 1000, gas:30000000000})` and look for the fullhash that is returned `0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e`
-4. to check that the task requestor was paired with the provider we must check that an event was emitted. To do this run `eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e')` and look to see if there is anything in the `logs: [{` section of the returned transaction data
+4. to check that the task requestor was paired with the provider we must check that an event was emitted. To do this run `eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e')` and look to see if there is anything in the `logs: [{` section of the returned transaction data as fgllows
+```
+eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e')
+{
+  blockHash: "0x667f4b55e43627920a3b897e358d7aced2a8d319ae60dc7eac6d9d29afc1a50b",
+  blockNumber: 336,
+  contractAddress: null,
+  cumulativeGasUsed: 197963,
+  from: "0x077b3db57067b121acd864e2b8d3d9a6ca5c3754",
+  gasUsed: 197963,
+  logs: [{
+      address: "0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93",
+      blockHash: "0x667f4b55e43627920a3b897e358d7aced2a8d319ae60dc7eac6d9d29afc1a50b",
+      blockNumber: 336,
+      data: "0x000000000000000000000000077b3db57067b121acd864e2b8d3d9a6ca5c37540000000000000000000000000000000000000000000000000000000000000000",
+      logIndex: 0,
+      removed: false,
+      topics: ["0xd27799747ac545ab402d86e974399e4a67c184723543c040feada7d7f9754077"],
+      transactionHash: "0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e",
+      transactionIndex: 0
+  }],
+  logsBloom: "0x00000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000100000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000020",
+  root: "0x97c4c6bbb1f79953057ccf1200d45cc197eb3a256cfc2fec4c1f20313a632685",
+  to: "0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93",
+  transactionHash: "0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e",
+  transactionIndex: 0
+```
 
