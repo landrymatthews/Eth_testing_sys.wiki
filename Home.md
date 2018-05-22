@@ -1,8 +1,7 @@
 Guide to deploying and interacting with smart contract using `geth`
 
 1. run `truffle init` in an empty directory
-2. create a `genesis.json` file as seen below and put `BCAI.sol` file into the newly created contract directory
-
+2. create a `genesis.json` file as seen below and put `BCAI.sol` file into the newly created `contract` directory
 ```
 {
   "config": {
@@ -21,13 +20,13 @@ Guide to deploying and interacting with smart contract using `geth`
   "alloc": {}
 }
 ```
-
 3. open terminal and `cd` into your truffle directory
 4. run `geth --datadir ./ init genesis.json` 
 5. run `geth --datadir . --networkid 58342 --rpc --bootnodes enode://51924e9f3d2c4688ccd73a5ee734ad09ea379eb003885489b7be9f8e623dde5d9a57b3013205b03c4a95641307703b393538b0bf8c9ede3603583ab5a672f90f@130.39.223.42:30301`
 6. let this terminal continue to run, open new terminal and `cd` into truffle directory again
 7. run `geth --rpc attach geth.ipc` to create an interactive geth console
-8. open a third terminal, `cd` into the truffle directory and run `truffle migrate` and look for the output below
+8. in this console run `miner.start(1)` to start collecting ether to your `eth.coinbase` account and then `var abi=` and paste the contract's abi into the window
+9. open a third terminal, `cd` into the truffle directory and run `truffle migrate` and look for the output below
 ```
 $ truffle migrate 
 Using network 'development'.
@@ -47,4 +46,16 @@ Saving successful migration to network...
   ... 0xb207e79858b98f063511b31f3aa3e87834ae8d304c902799378b267fea0a2b7e
 Saving artifacts...
 ```
+10. find and copy the line `TaskContract: 0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93` to get the deployed contracts address
+11. back in the interactive geth console window run `var myContract = web3.eth.contract(abi)`
+12. next run `var instance = myContract.at('0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93')`
+13. now the contract can be interacted with via the `instance` object created and the contract's API
+
+EXAMPLE INTERACTION
+--Applying eth.coinbase to be a provider and then requesting a task from eth.coinbase--
+
+1. run `instance.startProviding(100,100,100, {to:'0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93', from:eth.coinbase})`
+2. check that the provider was accepted by running `instance.numProviders()` and check that it returns `1`
+3. run `instance.requestTask(100,100,100, {to:'0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93', from:eth.coinbase, value: 1000, gas:
+
 
