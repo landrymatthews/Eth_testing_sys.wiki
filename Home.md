@@ -57,7 +57,7 @@ EXAMPLE INTERACTION
 1. run `instance.startProviding(100,100,100, {to:'0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93', from:eth.coinbase, gas:30000000000})`
 2. check that the provider was accepted by running `instance.numProviders()` and check that it returns `1`
 3. run `instance.requestTask(100,100,100, {to:'0x7d1b7564b58f0ee82021befa3e08cd7dfcdbfc93', from:eth.coinbase, value: 1000, gas:30000000000})` and look for the fullhash that is returned `0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e`
-4. to check that the task requestor was paired with the provider we must check that an event was emitted. To do this run `eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e')` and look to see if there is anything in the `logs: [{` section of the returned transaction data as fgllows
+4. to check that the task requestor was paired with the provider we must check that an event was emitted. To do this run `eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e')` and look to see if there is anything in the `logs: []` section of the returned transaction data as fgllows
 ```
 eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e')
 {
@@ -84,4 +84,4 @@ eth.getTransactionReceipt('0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e
   transactionHash: "0xf112fc88c73208381d0ab76c2cd7523ac5f08858f00cbb9a08e55edd4594555e",
   transactionIndex: 0
 ```
-
+as seen, the event is recorded and thus the pairing was successful
